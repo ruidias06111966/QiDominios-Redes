@@ -10,7 +10,7 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 
 const API = 'https://graph.facebook.com/v22.0';
 const TOKEN = process.env.META_PAGE_TOKEN;
-const BASE = (process.env.MIDIA_BASE || 'https://ruidias06111966.github.io/qidominios-redes/').replace(/\/?$/, '/');
+const BASE = (process.env.MIDIA_BASE || 'https://ruidias06111966.github.io/QiDominios-Redes/').replace(/\/?$/, '/');
 const args = process.argv.slice(2);
 const simular = args.includes('--simular');
 const testar = args.includes('--testar');

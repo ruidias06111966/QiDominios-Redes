@@ -5,7 +5,7 @@ Publicação automática das peças da QiDomínios no **Instagram** e na **Pági
 ## Como funciona
 
 - `pecas/`: vídeos (Reels), carrosséis, posts e stories. Ficam públicos pelo GitHub Pages
-  (`https://ruidias06111966.github.io/qidominios-redes/`), porque a Meta baixa a peça de um endereço público.
+  (`https://ruidias06111966.github.io/QiDominios-Redes/`), porque a Meta baixa a peça de um endereço público.
 - `agenda.json`: o que sai, em que dia e hora (horário de Brasília), com a legenda e as redes.
   Para mudar a agenda, edite `scripts/montar_agenda.py` e rode `python3 scripts/montar_agenda.py`.
 - `.github/workflows/publicar.yml`: roda de hora em hora e publica **uma** peça cuja data já passou e que ainda não saiu.
