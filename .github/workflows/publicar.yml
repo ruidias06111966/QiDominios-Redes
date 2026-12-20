@@ -1,0 +1,53 @@
+name: Publicar nas redes
+
+on:
+  schedule:
+    - cron: "17 * * * *" # de hora em hora (horário UTC); publica só o que já venceu na agenda
+  workflow_dispatch:
+    inputs:
+      acao:
+        description: "O que fazer"
+        type: choice
+        options: [testar-chave, simular, publicar-proxima, publicar-peca]
+        default: testar-chave
+      id:
+        description: "Id da peça (só para publicar-peca)"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Publicar
+        env:
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          ACAO: ${{ github.event.inputs.acao || 'publicar-proxima' }}
+          ID: ${{ github.event.inputs.id }}
+        run: |
+          case "$ACAO" in
+            testar-chave)     node scripts/publicar.mjs --testar ;;
+            simular)          node scripts/publicar.mjs --simular ;;
+            publicar-peca)    node scripts/publicar.mjs --id "$ID" ;;
+            *)                node scripts/publicar.mjs ;;
+          esac
+      - name: Guardar o que já saiu
+        if: always()
+        run: |
+          if ! git diff --quiet -- publicados.json 2>/dev/null || [ -n "$(git status --porcelain publicados.json)" ]; then
+            git config user.name "publicador-qidominios"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add publicados.json
+            git commit -m "Registro de publicação"
+            git push
+          fi
