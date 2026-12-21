@@ -1,5 +1,19 @@
 [
   {
+    "id": "voz-v01-preco",
+    "quando": "2026-12-21T19:00:00-03:00",
+    "tipo": "reel",
+    "arquivos": [
+      "pecas/videos-voz/v01-preco.mp4"
+    ],
+    "legenda": "Um sistema feito para a sua empresa custa menos do que você imagina: a partir de R$ 49,90 por mês. Implantação grátis para contratos fechados até 15/01/2027.\n\nWhatsApp: (61) 98275-0884 · qidominios.com.br\n\n#sistemasobmedida #gestaoempresarial #pequenasempresas #qidominios",
+    "redes": [
+      "instagram",
+      "facebook",
+      "threads"
+    ]
+  },
+  {
     "id": "novo-01-preco",
     "quando": "2026-12-21T19:40:00-03:00",
     "tipo": "imagem",
@@ -7,6 +21,20 @@
       "pecas/posts-novos/01-preco.jpg"
     ],
     "legenda": "Um sistema feito para a sua empresa custa menos do que você imagina: sistemas a partir de R$ 49,90 por mês. O valor exato vem na proposta, depois de uma conversa sobre o que o sistema precisa fazer. Implantação grátis para contratos fechados até 15/01/2027.\n\nWhatsApp: (61) 98275-0884 · qidominios.com.br\n\n#sistemasobmedida #gestaoempresarial #pequenasempresas #qidominios",
+    "redes": [
+      "instagram",
+      "facebook",
+      "threads"
+    ]
+  },
+  {
+    "id": "voz-v02-sob-medida",
+    "quando": "2026-12-22T12:00:00-03:00",
+    "tipo": "reel",
+    "arquivos": [
+      "pecas/videos-voz/v02-sob-medida.mp4"
+    ],
+    "legenda": "Um sistema único, feito para você: exclusivo, do seu jeito e pronto para crescer junto com o negócio.\n\nWhatsApp: (61) 98275-0884 · qidominios.com.br\n\n#sistemasobmedida #gestaoempresarial #pequenasempresas #qidominios",
     "redes": [
       "instagram",
       "facebook",
@@ -54,6 +82,20 @@
     ]
   },
   {
+    "id": "voz-v03-servicos",
+    "quando": "2026-12-23T12:00:00-03:00",
+    "tipo": "reel",
+    "arquivos": [
+      "pecas/videos-voz/v03-servicos.mp4"
+    ],
+    "legenda": "Implantação, cadastro e lançamentos, contabilidade, abertura e licenças, sites e inteligência artificial. Cada serviço pode ser contratado em separado.\n\nWhatsApp: (61) 98275-0884 · qidominios.com.br\n\n#sistemasobmedida #gestaoempresarial #pequenasempresas #qidominios",
+    "redes": [
+      "instagram",
+      "facebook",
+      "threads"
+    ]
+  },
+  {
     "id": "carrossel-institucional",
     "quando": "2026-12-23T18:30:00-03:00",
     "tipo": "carrossel",
@@ -87,6 +129,20 @@
     ]
   },
   {
+    "id": "voz-v04-sites",
+    "quando": "2026-12-24T12:00:00-03:00",
+    "tipo": "reel",
+    "arquivos": [
+      "pecas/videos-voz/v04-sites.mp4"
+    ],
+    "legenda": "O site que apresenta a sua empresa e traz clientes: rápido no celular, WhatsApp a um toque, domínio e e-mail com o seu nome e presença no Google.\n\nWhatsApp: (61) 98275-0884 · qidominios.com.br\n\n#sistemasobmedida #gestaoempresarial #pequenasempresas #qidominios",
+    "redes": [
+      "instagram",
+      "facebook",
+      "threads"
+    ]
+  },
+  {
     "id": "reel-qicond",
     "quando": "2026-12-24T18:30:00-03:00",
     "tipo": "reel",
@@ -108,6 +164,20 @@
       "pecas/posts-novos/04-sites.jpg"
     ],
     "legenda": "O site que apresenta a sua empresa e traz clientes: bonito e rápido no celular, WhatsApp a um toque, domínio e e-mail com o seu nome e presença no Google. Cuidamos de tudo, inclusive da manutenção.\n\nWhatsApp: (61) 98275-0884 · qidominios.com.br\n\n#sistemasobmedida #gestaoempresarial #pequenasempresas #qidominios",
+    "redes": [
+      "instagram",
+      "facebook",
+      "threads"
+    ]
+  },
+  {
+    "id": "voz-v05-ia",
+    "quando": "2026-12-25T12:00:00-03:00",
+    "tipo": "reel",
+    "arquivos": [
+      "pecas/videos-voz/v05-ia.mp4"
+    ],
+    "legenda": "IA trabalhando na rotina da sua empresa: atendimento automático, leitura de documentos e tarefas repetitivas. Os dados continuam seus.\n\nWhatsApp: (61) 98275-0884 · qidominios.com.br\n\n#sistemasobmedida #gestaoempresarial #pequenasempresas #qidominios",
     "redes": [
       "instagram",
       "facebook",
@@ -148,6 +218,20 @@
     ]
   },
   {
+    "id": "voz-v06-como-contratar",
+    "quando": "2026-12-26T12:00:00-03:00",
+    "tipo": "reel",
+    "arquivos": [
+      "pecas/videos-voz/v06-como-contratar.mp4"
+    ],
+    "legenda": "Do pedido ao sistema funcionando, em 5 passos, com você acompanhando cada etapa.\n\nWhatsApp: (61) 98275-0884 · qidominios.com.br\n\n#sistemasobmedida #gestaoempresarial #pequenasempresas #qidominios",
+    "redes": [
+      "instagram",
+      "facebook",
+      "threads"
+    ]
+  },
+  {
     "id": "reel-qigestao-assinaturas",
     "quando": "2026-12-26T18:30:00-03:00",
     "tipo": "reel",
@@ -176,6 +260,20 @@
     ]
   },
   {
+    "id": "voz-v07-situacoes",
+    "quando": "2026-12-27T12:00:00-03:00",
+    "tipo": "reel",
+    "arquivos": [
+      "pecas/videos-voz/v07-situacoes.mp4"
+    ],
+    "legenda": "Planilhas soltas, retrabalho, decisões no escuro e controles manuais com erro. Um sistema feito para a sua rotina resolve.\n\nWhatsApp: (61) 98275-0884 · qidominios.com.br\n\n#sistemasobmedida #gestaoempresarial #pequenasempresas #qidominios",
+    "redes": [
+      "instagram",
+      "facebook",
+      "threads"
+    ]
+  },
+  {
     "id": "post-oferta",
     "quando": "2026-12-27T18:30:00-03:00",
     "tipo": "imagem",
@@ -197,6 +295,20 @@
       "pecas/posts-novos/07-situacoes.jpg"
     ],
     "legenda": "Planilhas soltas, sistema pronto que manda em você, decisões no escuro e controles manuais com erro. Seu negócio não cabe num sistema de prateleira. Um sistema feito para a sua rotina resolve.\n\nWhatsApp: (61) 98275-0884 · qidominios.com.br\n\n#sistemasobmedida #gestaoempresarial #pequenasempresas #qidominios",
+    "redes": [
+      "instagram",
+      "facebook",
+      "threads"
+    ]
+  },
+  {
+    "id": "voz-v08-areas",
+    "quando": "2026-12-28T12:00:00-03:00",
+    "tipo": "reel",
+    "arquivos": [
+      "pecas/videos-voz/v08-areas.mp4"
+    ],
+    "legenda": "Já fizemos sistemas para condomínios, comércio, contabilidade, saúde, restaurantes, obras e muito mais. 14 sistemas com demonstração grátis.\n\nWhatsApp: (61) 98275-0884 · qidominios.com.br\n\n#sistemasobmedida #gestaoempresarial #pequenasempresas #qidominios",
     "redes": [
       "instagram",
       "facebook",
@@ -237,6 +349,20 @@
     ]
   },
   {
+    "id": "voz-v09-qicond",
+    "quando": "2026-12-29T12:00:00-03:00",
+    "tipo": "reel",
+    "arquivos": [
+      "pecas/videos-voz/v09-qicond.mp4"
+    ],
+    "legenda": "Cobrança do condomínio ainda na planilha? O QiCond cuida das taxas, dos acordos e da prestação de contas. Teste grátis: demo-condominios.qidominios.com.br\n\nWhatsApp: (61) 98275-0884 · qidominios.com.br\n\n#sistemasobmedida #gestaoempresarial #pequenasempresas #qidominios",
+    "redes": [
+      "instagram",
+      "facebook",
+      "threads"
+    ]
+  },
+  {
     "id": "reel-qikey-pro",
     "quando": "2026-12-29T18:30:00-03:00",
     "tipo": "reel",
@@ -244,6 +370,20 @@
       "pecas/reels/reel-qikey-pro.mp4"
     ],
     "legenda": "Atendimento, estoque e cobrança no caderno?\n\nO QiKey Pro junta ordem de serviço, agenda dos técnicos, estoque, faturas e recebimentos num lugar só.\n\nTeste grátis, sem cadastro: demo-chaveiros.qidominios.com.br (link na bio)\nConheça o sistema: qidominios.com.br/casos/qikey-pro\nWhatsApp: (61) 98275-0884\n\nSistemas a partir de R$ 49,90 por mês, com implantação grátis para contratos fechados até 15/01/2027.\n\n#qidominios #sistemasobmedida #gestao #chaveiro #servicostecnicos #ordemdeservico",
+    "redes": [
+      "instagram",
+      "facebook",
+      "threads"
+    ]
+  },
+  {
+    "id": "voz-v10-qitupper",
+    "quando": "2026-12-30T12:00:00-03:00",
+    "tipo": "reel",
+    "arquivos": [
+      "pecas/videos-voz/v10-qitupper.mp4"
+    ],
+    "legenda": "Revendedora Tupperware: vendas, estoque e parcelas a receber num lugar só, com vitrine, revista e promoções pelo WhatsApp. Teste grátis: demo-tupper.qidominios.com.br\n\nWhatsApp: (61) 98275-0884 · qidominios.com.br\n\n#sistemasobmedida #gestaoempresarial #pequenasempresas #qidominios",
     "redes": [
       "instagram",
       "facebook",

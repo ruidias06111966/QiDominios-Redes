@@ -73,6 +73,53 @@ for _i, (_n, _t) in enumerate(NOVOS):
     _dia = (_dt.date(2026, 12, 21) + _dt.timedelta(days=_i)).isoformat()
     add('novo-' + _n, _dia, '19:40', 'imagem', [f'pecas/posts-novos/{_n}.jpg'], _t + _R)
 itens.sort(key=lambda x: x['quando'])
+# Vídeos com voz e música (21/12/2026, pedido do Rui): hoje às 19h e depois um por dia às 12h, até 30/12.
+VIDEOS_VOZ = [
+ [
+  "v01-preco",
+  "Um sistema feito para a sua empresa custa menos do que você imagina: a partir de R$ 49,90 por mês. Implantação grátis para contratos fechados até 15/01/2027."
+ ],
+ [
+  "v02-sob-medida",
+  "Um sistema único, feito para você: exclusivo, do seu jeito e pronto para crescer junto com o negócio."
+ ],
+ [
+  "v03-servicos",
+  "Implantação, cadastro e lançamentos, contabilidade, abertura e licenças, sites e inteligência artificial. Cada serviço pode ser contratado em separado."
+ ],
+ [
+  "v04-sites",
+  "O site que apresenta a sua empresa e traz clientes: rápido no celular, WhatsApp a um toque, domínio e e-mail com o seu nome e presença no Google."
+ ],
+ [
+  "v05-ia",
+  "IA trabalhando na rotina da sua empresa: atendimento automático, leitura de documentos e tarefas repetitivas. Os dados continuam seus."
+ ],
+ [
+  "v06-como-contratar",
+  "Do pedido ao sistema funcionando, em 5 passos, com você acompanhando cada etapa."
+ ],
+ [
+  "v07-situacoes",
+  "Planilhas soltas, retrabalho, decisões no escuro e controles manuais com erro. Um sistema feito para a sua rotina resolve."
+ ],
+ [
+  "v08-areas",
+  "Já fizemos sistemas para condomínios, comércio, contabilidade, saúde, restaurantes, obras e muito mais. 14 sistemas com demonstração grátis."
+ ],
+ [
+  "v09-qicond",
+  "Cobrança do condomínio ainda na planilha? O QiCond cuida das taxas, dos acordos e da prestação de contas. Teste grátis: demo-condominios.qidominios.com.br"
+ ],
+ [
+  "v10-qitupper",
+  "Revendedora Tupperware: vendas, estoque e parcelas a receber num lugar só, com vitrine, revista e promoções pelo WhatsApp. Teste grátis: demo-tupper.qidominios.com.br"
+ ]
+]
+for _i, (_n, _t) in enumerate(VIDEOS_VOZ):
+    _dia = (_dt.date(2026, 12, 21) + _dt.timedelta(days=_i)).isoformat()
+    add('voz-' + _n, _dia, '19:00' if _i == 0 else '12:00', 'reel', [f'pecas/videos-voz/{_n}.mp4'], _t + _R)
+itens.sort(key=lambda x: x['quando'])
 for x in itens:
     for a in x['arquivos']: assert os.path.exists(os.path.join(RAIZ, a)), a
     assert len(x['legenda']) <= 2200
