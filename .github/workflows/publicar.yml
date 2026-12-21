@@ -2,7 +2,9 @@ name: Publicar nas redes
 
 on:
   schedule:
-    - cron: "17 * * * *" # de hora em hora (horário UTC); publica só o que já venceu na agenda
+    # A cada 10 minutos; publica só o que já venceu na agenda. O GitHub pula boa parte dos disparos
+    # (com um por hora, só 3 rodaram em 24 h, em 21/12/2026), por isso pedimos mais vezes.
+    - cron: "7,17,27,37,47,57 * * * *"
   workflow_dispatch:
     inputs:
       acao:
