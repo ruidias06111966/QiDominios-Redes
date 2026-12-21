@@ -56,6 +56,23 @@ for _x in itens:
     _x['quando'] = f'{_d.isoformat()}T18:30:00-03:00'
     _d += _dt.timedelta(days=1)
 itens.sort(key=lambda x: x['quando'])
+# Posts novos coloridos (21/12/2026, pedido do Rui): um por dia às 19h40, a partir de hoje.
+# O robô roda aos 17 min de cada hora, então saem por volta das 20h17 (depois da peça das 18h30).
+_R = '\n\nWhatsApp: (61) 98275-0884 · qidominios.com.br\n\n#sistemasobmedida #gestaoempresarial #pequenasempresas #qidominios'
+NOVOS = [
+ ('01-preco', 'Um sistema feito para a sua empresa custa menos do que você imagina: sistemas a partir de R$ 49,90 por mês. O valor exato vem na proposta, depois de uma conversa sobre o que o sistema precisa fazer. Implantação grátis para contratos fechados até 15/01/2027.'),
+ ('02-sob-medida', 'Um sistema único, feito para você. Exclusivo, do seu jeito, focado nos problemas reais e pronto para crescer junto com o negócio. Você diz o que precisa; nós transformamos a sua rotina em um sistema que trabalha a seu favor.'),
+ ('03-servicos', 'Tudo o que a sua empresa precisa, num lugar só: implantação, cadastro e lançamentos, contabilidade completa, abertura e licenças, criação de sites e inteligência artificial. Cada serviço pode ser contratado em separado.'),
+ ('04-sites', 'O site que apresenta a sua empresa e traz clientes: bonito e rápido no celular, WhatsApp a um toque, domínio e e-mail com o seu nome e presença no Google. Cuidamos de tudo, inclusive da manutenção.'),
+ ('05-ia', 'IA trabalhando na rotina da sua empresa: atendimento automático, leitura de documentos, relatórios e tarefas repetitivas. Mostramos onde ela ajuda de verdade e treinamos a sua equipe. Os dados da sua empresa continuam seus.'),
+ ('06-como-contratar', 'Do pedido ao sistema funcionando, em 5 passos: conversa e diagnóstico, proposta sob medida, desenvolvimento com validações, implantação e treinamento, suporte e evolução. Você acompanha cada etapa.'),
+ ('07-situacoes', 'Planilhas soltas, sistema pronto que manda em você, decisões no escuro e controles manuais com erro. Seu negócio não cabe num sistema de prateleira. Um sistema feito para a sua rotina resolve.'),
+ ('08-areas', 'Já fizemos sistemas para diversas áreas: condomínios, comércio, contabilidade, saúde, restaurantes, obras e muito mais. São 14 sistemas com demonstração grátis, sem cadastro. E a sua área também cabe aqui.'),
+]
+for _i, (_n, _t) in enumerate(NOVOS):
+    _dia = (_dt.date(2026, 12, 21) + _dt.timedelta(days=_i)).isoformat()
+    add('novo-' + _n, _dia, '19:40', 'imagem', [f'pecas/posts-novos/{_n}.jpg'], _t + _R)
+itens.sort(key=lambda x: x['quando'])
 for x in itens:
     for a in x['arquivos']: assert os.path.exists(os.path.join(RAIZ, a)), a
     assert len(x['legenda']) <= 2200
