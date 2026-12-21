@@ -22,7 +22,7 @@ DICA = {
  'dica-planilha-x-sistema': f"Planilha ou sistema? Veja o que muda no dia a dia: cobranças, estoque, informação e decisão.\n\nQuer ver um sistema de verdade? São 14 demonstrações grátis, sem cadastro: qidominios.com.br/sistemas (link na bio).\n\n{PRECO}\n\n#qidominios #planilha #gestao #produtividade #empreendedorismo",
  'dica-automacao': f"Automatizar um processo bagunçado só faz o erro acontecer mais rápido.\n\nOs 4 princípios que seguimos antes de automatizar qualquer rotina na sua empresa.\n\nQual processo dá mais trabalho hoje? Conta pra gente.\n\n{RODAPE}\n\n#qidominios #automacao #processos #gestao #produtividade",
 }
-FB_IG = ['instagram', 'facebook']
+FB_IG = ['instagram', 'facebook', 'threads']  # Threads só sai quando houver o segredo THREADS_TOKEN
 itens = []
 def add(id, dia, hora, tipo, arquivos, legenda='', redes=FB_IG):
     itens.append({'id': id, 'quando': f'{dia}T{hora}:00-03:00', 'tipo': tipo, 'arquivos': arquivos, 'legenda': legenda, 'redes': redes})

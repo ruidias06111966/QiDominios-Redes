@@ -1,5 +1,6 @@
 // Publica no Instagram e na Página do Facebook a próxima peça vencida da agenda.
-// Roda no GitHub Actions (Node 20+, sem dependências). Segredo usado: META_PAGE_TOKEN (chave da Página).
+// Roda no GitHub Actions (Node 20+, sem dependências). Segredos: META_PAGE_TOKEN (chave da Página) e,
+// para o Threads, THREADS_TOKEN (chave do Threads; sem ela, o Threads é pulado sem erro).
 //
 // Uso:
 //   node scripts/publicar.mjs                 -> publica a peça mais antiga com data já vencida
@@ -10,6 +11,8 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 
 const API = 'https://graph.facebook.com/v22.0';
 const TOKEN = process.env.META_PAGE_TOKEN;
+const THREADS_API = 'https://graph.threads.net/v1.0';
+const THREADS_TOKEN = process.env.THREADS_TOKEN;
 const BASE = (process.env.MIDIA_BASE || 'https://ruidias06111966.github.io/QiDominios-Redes/').replace(/\/?$/, '/');
 const args = process.argv.slice(2);
 const simular = args.includes('--simular');
@@ -63,6 +66,57 @@ async function instagram(ig, p) {
   return id;
 }
 
+// Threads: texto de no máximo 500 caracteres (sem hashtags), com o link do site no fim.
+function textoThreads(legenda) {
+  const fim = '\n\nqidominios.com.br';
+  const paragrafos = legenda.split(/\n\s*\n/).map((t) => t.trim()).filter((t) => t && !/^#/.test(t));
+  let txt = '';
+  for (const par of paragrafos) {
+    if ((txt ? txt.length + 2 : 0) + par.length + fim.length > 500) break;
+    txt = txt ? `${txt}\n\n${par}` : par;
+  }
+  if (!txt) txt = (paragrafos[0] || '').slice(0, 500 - fim.length - 1).trim();
+  return txt.includes('qidominios.com.br') ? txt : txt + fim;
+}
+
+async function threadsApi(caminho, params = {}, metodo = 'POST') {
+  const corpo = new URLSearchParams({ ...params, access_token: THREADS_TOKEN });
+  const r = metodo === 'GET'
+    ? await fetch(`${THREADS_API}/${caminho}?${corpo}`)
+    : await fetch(`${THREADS_API}/${caminho}`, { method: 'POST', body: corpo });
+  const j = await r.json();
+  if (j.error) throw new Error(`threads ${caminho}: ${j.error.message} (código ${j.error.code})`);
+  return j;
+}
+
+async function threadsPronto(container) {
+  for (let i = 0; i < 36; i++) {
+    const { status, error_message } = await threadsApi(container, { fields: 'status,error_message' }, 'GET');
+    if (status === 'FINISHED') return;
+    if (status === 'ERROR' || status === 'EXPIRED') throw new Error(`Threads recusou a mídia: ${error_message || status}`);
+    await espera(10000);
+  }
+  throw new Error('Threads não terminou de processar a mídia a tempo.');
+}
+
+async function threads(p) {
+  if (p.tipo === 'story') return null; // o Threads não tem stories
+  const text = textoThreads(p.legenda);
+  let container;
+  if (p.tipo === 'reel') {
+    ({ id: container } = await threadsApi('me/threads', { media_type: 'VIDEO', video_url: url(p.arquivos[0]), text }));
+  } else if (p.tipo === 'carrossel') {
+    const filhos = [];
+    for (const a of p.arquivos) filhos.push((await threadsApi('me/threads', { media_type: 'IMAGE', image_url: url(a), is_carousel_item: 'true' })).id);
+    for (const f of filhos) await threadsPronto(f);
+    ({ id: container } = await threadsApi('me/threads', { media_type: 'CAROUSEL', children: filhos.join(','), text }));
+  } else {
+    ({ id: container } = await threadsApi('me/threads', { media_type: 'IMAGE', image_url: url(p.arquivos[0]), text }));
+  }
+  await threadsPronto(container);
+  return (await threadsApi('me/threads_publish', { creation_id: container })).id;
+}
+
 async function facebook(pagina, p) {
   if (p.tipo === 'story') return null; // Stories só no Instagram.
   if (p.tipo === 'reel') return (await meta(`${pagina}/videos`, { file_url: url(p.arquivos[0]), description: p.legenda })).id;
@@ -81,6 +135,10 @@ async function main() {
     : await meta('me', { fields: 'id,name,instagram_business_account{id,username}' }, 'GET');
   const ig = pag.instagram_business_account?.id;
   console.log(`Página: ${pag.name} | Instagram: ${pag.instagram_business_account ? '@' + pag.instagram_business_account.username : 'NÃO LIGADO'}`);
+  if (THREADS_TOKEN) {
+    const t = await threadsApi('me', { fields: 'id,username' }, 'GET');
+    console.log(`Threads: @${t.username}`);
+  } else console.log('Threads: sem a chave THREADS_TOKEN (o Threads é pulado).');
   if (testar) return;
 
   const agora = new Date();
@@ -89,7 +147,7 @@ async function main() {
     : agenda.filter((x) => new Date(x.quando) <= agora && !estado[x.id]?.ok).sort((a, b) => new Date(a.quando) - new Date(b.quando))[0];
   if (!p) return console.log(idForcado ? `Peça "${idForcado}" não existe na agenda.` : 'Nada a publicar agora.');
   console.log(`Peça: ${p.id} (${p.tipo}) — ${p.arquivos.length} arquivo(s)`);
-  if (simular) return console.log('Simulação: nada foi publicado.', p.arquivos.map(url));
+  if (simular) return console.log('Simulação: nada foi publicado.', p.arquivos.map(url), p.redes.includes('threads') ? `\nTexto do Threads (${textoThreads(p.legenda).length} caracteres):\n${textoThreads(p.legenda)}` : '');
 
   const reg = (estado[p.id] = { ...(estado[p.id] || {}), tentativa: agora.toISOString() });
   const erros = [];
@@ -101,6 +159,9 @@ async function main() {
         reg.instagram = await instagram(ig, p);
       } else if (rede === 'facebook') {
         reg.facebook = await facebook(pag.id, p);
+      } else if (rede === 'threads') {
+        if (!THREADS_TOKEN) { console.log('  threads: pulado (sem chave)'); continue; }
+        reg.threads = await threads(p);
       }
       console.log(`  ${rede}: publicado`);
     } catch (e) {

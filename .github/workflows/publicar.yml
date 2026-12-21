@@ -32,6 +32,7 @@ jobs:
       - name: Publicar
         env:
           META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
           ACAO: ${{ github.event.inputs.acao || 'publicar-proxima' }}
           ID: ${{ github.event.inputs.id }}
         run: |
