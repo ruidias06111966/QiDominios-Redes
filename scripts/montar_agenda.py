@@ -42,7 +42,19 @@ add('dica-planilha-x-sistema', '2027-01-08', '18:30', 'carrossel', carr('dica-pl
 add('dica-automacao', '2027-01-12', '18:30', 'carrossel', carr('dica-automacao'), DICA['dica-automacao'])
 for k, dia in [('qicond', '2027-01-05'), ('qigestao-assinaturas', '2027-01-07'), ('qikey-pro', '2027-01-09'), ('qipadarias', '2027-01-11'), ('qicontabil', '2027-01-13'), ('qitupper', '2027-01-14')]:
     add(f'post-{k}', dia, '12:30', 'imagem', [f'pecas/posts/post-{k}.jpg'], leg_sis(k, 'Tela real do sistema, com dados de exemplo.'))
+add('story-oferta-reta-final', '2027-01-14', '18:30', 'story', ['pecas/oferta/story-oferta.jpg'], redes=['instagram'])
 add('story-oferta-ultima', '2027-01-15', '09:30', 'story', ['pecas/oferta/story-oferta.jpg'], redes=['instagram'])
+itens.sort(key=lambda x: x['quando'])
+# Pedido do Rui (21/12/2026): publicar também nos feriados, uma peça por dia às 18h30, sem dias vazios.
+# Os stories mantêm o horário; o post-qicond já saiu no teste e fica onde está.
+import datetime as _dt
+_fixos = {'story-oferta', 'story-oferta-reta-final', 'story-oferta-ultima', 'post-qicond'}
+_d = _dt.date(2026, 12, 22)
+for _x in itens:
+    if _x['id'] in _fixos:
+        continue
+    _x['quando'] = f'{_d.isoformat()}T18:30:00-03:00'
+    _d += _dt.timedelta(days=1)
 itens.sort(key=lambda x: x['quando'])
 for x in itens:
     for a in x['arquivos']: assert os.path.exists(os.path.join(RAIZ, a)), a
