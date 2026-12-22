@@ -28,6 +28,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main # sempre a versão mais nova: uma execução que esperou na fila vê o que a anterior já publicou
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -52,5 +54,6 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add publicados.json
             git commit -m "Registro de publicação"
+            git pull --rebase origin main
             git push
           fi
