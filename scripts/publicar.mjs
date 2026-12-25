@@ -8,6 +8,8 @@
 //   node scripts/publicar.mjs --testar        -> só confere a chave (nome da Página e do Instagram)
 //   adicione --simular para não publicar nada (mostra o que faria)
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { proximaPeca, travadas } from './proxima.mjs';
 
 const API = 'https://graph.facebook.com/v22.0';
 const TOKEN = process.env.META_PAGE_TOKEN;
@@ -21,8 +23,28 @@ const idForcado = args.includes('--id') ? args[args.indexOf('--id') + 1] : null;
 
 const agenda = JSON.parse(readFileSync('agenda.json', 'utf8'));
 const estado = existsSync('publicados.json') ? JSON.parse(readFileSync('publicados.json', 'utf8')) : {};
-const salvar = () => writeFileSync('publicados.json', JSON.stringify(estado, null, 2) + '\n');
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// Grava o registro e, no GitHub, já envia para a main. Chamado ANTES de publicar (reserva) e no fim:
+// sem a reserva gravada, a peça não sai; assim um erro de gravação nunca faz a mesma peça sair duas vezes.
+async function salvar(mensagem) {
+  writeFileSync('publicados.json', JSON.stringify(estado, null, 2) + '\n');
+  if (!process.env.GITHUB_ACTIONS) return;
+  const git = (...a) => execFileSync('git', a, { stdio: 'pipe' });
+  git('add', 'publicados.json');
+  git('commit', '-m', mensagem);
+  for (let i = 1; ; i++) {
+    try {
+      git('pull', '--rebase', 'origin', 'main');
+      git('push', 'origin', 'HEAD:main');
+      return;
+    } catch (e) {
+      try { git('rebase', '--abort'); } catch { /* não havia rebase em andamento */ }
+      if (i === 5) throw new Error(`não consegui gravar o registro: ${e.stderr || e.message}`);
+      await espera(3000 * i);
+    }
+  }
+}
 const url = (arq) => BASE + arq.split('/').map(encodeURIComponent).join('/');
 
 async function meta(caminho, params = {}, metodo = 'POST') {
@@ -144,12 +166,15 @@ async function main() {
   const agora = new Date();
   const p = idForcado
     ? agenda.find((x) => x.id === idForcado)
-    : agenda.filter((x) => new Date(x.quando) <= agora && !estado[x.id]?.ok).sort((a, b) => new Date(a.quando) - new Date(b.quando))[0];
+    : proximaPeca(agenda, estado, agora);
+  const presas = travadas(agenda, estado);
+  if (presas.length) console.log(`ATENÇÃO: sem resultado gravado, conferir nas redes antes de publicar de novo: ${presas.join(', ')}`);
   if (!p) return console.log(idForcado ? `Peça "${idForcado}" não existe na agenda.` : 'Nada a publicar agora.');
   console.log(`Peça: ${p.id} (${p.tipo}) — ${p.arquivos.length} arquivo(s)`);
   if (simular) return console.log('Simulação: nada foi publicado.', p.arquivos.map(url), p.redes.includes('threads') ? `\nTexto do Threads (${textoThreads(p.legenda).length} caracteres):\n${textoThreads(p.legenda)}` : '');
 
-  const reg = (estado[p.id] = { ...(estado[p.id] || {}), tentativa: agora.toISOString() });
+  const reg = (estado[p.id] = { ...(estado[p.id] || {}), tentativa: agora.toISOString(), emAndamento: true });
+  await salvar(`Reserva: ${p.id}`);
   const erros = [];
   for (const rede of p.redes) {
     if (reg[rede]) continue; // já saiu nessa rede numa tentativa anterior
@@ -171,7 +196,8 @@ async function main() {
   }
   reg.ok = erros.length === 0;
   reg.erros = erros.length ? erros : undefined;
-  salvar();
+  delete reg.emAndamento;
+  await salvar(`Registro de publicação: ${p.id}`);
   if (erros.length) process.exitCode = 1; // o GitHub avisa por e-mail quando a rotina falha
 }
 
