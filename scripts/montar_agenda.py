@@ -131,6 +131,13 @@ LEG_QICOND_2027 = ("Quem está devendo no condomínio?\n\n"
 add('estilo2027-video-qicond-inadimplencia', '2026-12-27', '08:00', 'reel',
     ['pecas/estilo-2027/video-qicond-inadimplencia.mp4'], LEG_QICOND_2027, redes=['instagram', 'facebook'])
 itens.sort(key=lambda x: x['quando'])
+# Estilo novo, mais 11 peças (27/12/2026, pedido do Rui): uma por dia às 8h, de 28/12 a 07/01, só Instagram e Facebook.
+# Legendas em scripts/legendas_estilo2027.py.
+import sys as _sys; _sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from legendas_estilo2027 import PECAS as _PECAS2027
+for _dia, _tipo, _arq, _desc, _leg in _PECAS2027:
+    add('estilo2027-' + _arq.rsplit('.', 1)[0], _dia, '08:00', _tipo, [f'pecas/estilo-2027/{_arq}'], _leg, redes=['instagram', 'facebook'])
+itens.sort(key=lambda x: x['quando'])
 for x in itens:
     for a in x['arquivos']: assert os.path.exists(os.path.join(RAIZ, a)), a
     assert len(x['legenda']) <= 2200
