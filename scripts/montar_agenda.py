@@ -120,6 +120,17 @@ for _i, (_n, _t) in enumerate(VIDEOS_VOZ):
     _dia = (_dt.date(2026, 12, 21) + _dt.timedelta(days=_i)).isoformat()
     add('voz-' + _n, _dia, '19:00' if _i == 0 else '12:00', 'reel', [f'pecas/videos-voz/{_n}.mp4'], _t + _R)
 itens.sort(key=lambda x: x['quando'])
+# Estilo novo, fundo claro e tela real (27/12/2026, pedido do Rui): vídeo do QiCond com música
+# (Bach, Prelúdio em Dó, BWV 846, gerado por nós), em 27/12 às 8h, só no Instagram e no Facebook.
+LEG_QICOND_2027 = ("Quem está devendo no condomínio?\n\n"
+ "No QiCond, o total em atraso aparece no painel. Por unidade, você vê há quantos dias a cobrança está em aberto, "
+ "com multa e juros já calculados. E o lembrete com o Pix vai para o morador pelo WhatsApp.\n\n"
+ "Sistema para condomínios a partir de R$ 49,90 por mês.\n"
+ "Peça uma demonstração de 15 minutos: WhatsApp (61) 98275-0884\n\n"
+ "#condominio #sindico #administradoradecondominios #gestaodecondominio #brasilia")
+add('estilo2027-video-qicond-inadimplencia', '2026-12-27', '08:00', 'reel',
+    ['pecas/estilo-2027/video-qicond-inadimplencia.mp4'], LEG_QICOND_2027, redes=['instagram', 'facebook'])
+itens.sort(key=lambda x: x['quando'])
 for x in itens:
     for a in x['arquivos']: assert os.path.exists(os.path.join(RAIZ, a)), a
     assert len(x['legenda']) <= 2200
