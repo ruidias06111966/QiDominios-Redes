@@ -138,6 +138,11 @@ from legendas_estilo2027 import PECAS as _PECAS2027
 for _dia, _tipo, _arq, _desc, _leg in _PECAS2027:
     add('estilo2027-' + _arq.rsplit('.', 1)[0], _dia, '08:00', _tipo, [f'pecas/estilo-2027/{_arq}'], _leg, redes=['instagram', 'facebook'])
 itens.sort(key=lambda x: x['quando'])
+# Capas 9:16 do Rui (29/12/2026): uma por dia às 12h, de 29/12 a 05/01, nas três redes.
+from legendas_capas_2026_12_29 import CAPAS as _CAPAS
+for _dia, _arq, _leg in _CAPAS:
+    add('capa2912-' + _arq.rsplit('.', 1)[0], _dia, '12:00', 'reel', [f'pecas/capas-2026-12-29/{_arq}'], _leg, redes=['instagram', 'facebook', 'threads'])
+itens.sort(key=lambda x: x['quando'])
 for x in itens:
     for a in x['arquivos']: assert os.path.exists(os.path.join(RAIZ, a)), a
     assert len(x['legenda']) <= 2200
