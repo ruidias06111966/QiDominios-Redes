@@ -136,7 +136,9 @@ itens.sort(key=lambda x: x['quando'])
 import sys as _sys; _sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from legendas_estilo2027 import PECAS as _PECAS2027
 for _dia, _tipo, _arq, _desc, _leg in _PECAS2027:
-    add('estilo2027-' + _arq.rsplit('.', 1)[0], _dia, '08:00', _tipo, [f'pecas/estilo-2027/{_arq}'], _leg, redes=['instagram', 'facebook'])
+    # A partir de 30/12 também no Threads (pedido do Rui, 29/12/2026). As de 28 e 29/12 já tinham saído.
+    _redes = ['instagram', 'facebook', 'threads'] if _dia >= '2026-12-30' else ['instagram', 'facebook']
+    add('estilo2027-' + _arq.rsplit('.', 1)[0], _dia, '08:00', _tipo, [f'pecas/estilo-2027/{_arq}'], _leg, redes=_redes)
 itens.sort(key=lambda x: x['quando'])
 # Capas 9:16 do Rui (29/12/2026): uma por dia às 12h, de 29/12 a 05/01, nas três redes.
 from legendas_capas_2026_12_29 import CAPAS as _CAPAS
