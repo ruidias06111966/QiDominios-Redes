@@ -145,6 +145,11 @@ from legendas_capas_2026_12_29 import CAPAS as _CAPAS
 for _dia, _arq, _leg in _CAPAS:
     add('capa2912-' + _arq.rsplit('.', 1)[0], _dia, '12:00', 'reel', [f'pecas/capas-2026-12-29/{_arq}'], _leg, redes=['instagram', 'facebook', 'threads'])
 itens.sort(key=lambda x: x['quando'])
+# Semana de 30/12/2026 a 05/01/2027 (pedido do Rui): 3 vídeos dele + 4 novos, às 15h, Instagram e Facebook.
+from legendas_semana_2026_12_30 import PECAS as _SEMANA
+for _dia, _arq, _leg in _SEMANA:
+    add('semana3012-' + _arq.rsplit('.', 1)[0], _dia, '15:00', 'reel', [f'pecas/semana-2026-12-30/{_arq}'], _leg, redes=['instagram', 'facebook'])
+itens.sort(key=lambda x: x['quando'])
 for x in itens:
     for a in x['arquivos']: assert os.path.exists(os.path.join(RAIZ, a)), a
     assert len(x['legenda']) <= 2200
