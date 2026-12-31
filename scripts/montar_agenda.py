@@ -150,6 +150,11 @@ from legendas_semana_2026_12_30 import PECAS as _SEMANA
 for _dia, _arq, _leg in _SEMANA:
     add('semana3012-' + _arq.rsplit('.', 1)[0], _dia, '15:00', 'reel', [f'pecas/semana-2026-12-30/{_arq}'], _leg, redes=['instagram', 'facebook'])
 itens.sort(key=lambda x: x['quando'])
+# Estilo Foto (30/12/2026, escolha do Rui): uma por dia às 8h, de 08 a 15/01, nas três redes.
+from legendas_foto_2027_01 import PECAS as _FOTO
+for _dia, _tipo, _arq, _leg in _FOTO:
+    add('foto2701-' + _arq.rsplit('.', 1)[0], _dia, '08:00', _tipo, [f'pecas/foto-2027-01/{_arq}'], _leg, redes=['instagram', 'facebook', 'threads'])
+itens.sort(key=lambda x: x['quando'])
 for x in itens:
     for a in x['arquivos']: assert os.path.exists(os.path.join(RAIZ, a)), a
     assert len(x['legenda']) <= 2200
