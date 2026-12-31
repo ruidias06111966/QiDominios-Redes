@@ -148,7 +148,9 @@ itens.sort(key=lambda x: x['quando'])
 # Semana de 30/12/2026 a 05/01/2027 (pedido do Rui): 3 vídeos dele + 4 novos, às 15h, Instagram e Facebook.
 from legendas_semana_2026_12_30 import PECAS as _SEMANA
 for _dia, _arq, _leg in _SEMANA:
-    add('semana3012-' + _arq.rsplit('.', 1)[0], _dia, '15:00', 'reel', [f'pecas/semana-2026-12-30/{_arq}'], _leg, redes=['instagram', 'facebook'])
+    # A partir de 01/01 também no Threads (pedido do Rui, 31/12/2026).
+    _r = ['instagram', 'facebook', 'threads'] if _dia >= '2027-01-01' else ['instagram', 'facebook']
+    add('semana3012-' + _arq.rsplit('.', 1)[0], _dia, '15:00', 'reel', [f'pecas/semana-2026-12-30/{_arq}'], _leg, redes=_r)
 itens.sort(key=lambda x: x['quando'])
 # Estilo Foto (30/12/2026, escolha do Rui): uma por dia às 8h, de 08 a 15/01, nas três redes.
 from legendas_foto_2027_01 import PECAS as _FOTO
