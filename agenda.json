@@ -634,6 +634,32 @@
     ]
   },
   {
+    "id": "agenda-tributaria-2027-01-reel",
+    "quando": "2027-01-02T10:00:00-03:00",
+    "tipo": "reel",
+    "arquivos": [
+      "pecas/agenda-tributaria/2027-01/reel-agenda-janeiro-2027.mp4"
+    ],
+    "legenda": "Janeiro começou com prazo da Receita já no dia 15.\n\nPreparei a Agenda Tributária de Janeiro 2027 com os prazos federais para MEI, Simples Nacional, Lucro Presumido e Real, e empregadores, conferidos na Agenda Tributária da Receita Federal.\n\n- 15/01: eSocial, EFD-Reinf e INSS do MEI\n- 20/01: DAS do Simples e do MEI, FGTS Digital, INSS e IRRF da folha\n- 25/01: PIS, Cofins e IPI\n- 29/01: DCTFWeb, IRPJ/CSLL do 4º trimestre e último dia da opção pelo SIMEI\n\nBaixe a agenda completa em PDF, grátis: qidominios.com.br/agenda-tributaria (link na bio)\n\nConteúdo informativo. Confira a situação da sua empresa com o seu contador.\n\n#agendatributaria #simplesnacional #mei #contabilidade #reformatributaria #qidominios",
+    "redes": [
+      "instagram",
+      "facebook",
+      "threads"
+    ]
+  },
+  {
+    "id": "agenda-tributaria-2027-01-story",
+    "quando": "2027-01-02T10:30:00-03:00",
+    "tipo": "story",
+    "arquivos": [
+      "pecas/agenda-tributaria/2027-01/story-agenda-janeiro-2027.jpg"
+    ],
+    "legenda": "",
+    "redes": [
+      "instagram"
+    ]
+  },
+  {
     "id": "capa2912-d5-qikey-pro",
     "quando": "2027-01-02T12:00:00-03:00",
     "tipo": "reel",

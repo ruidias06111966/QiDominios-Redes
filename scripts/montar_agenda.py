@@ -162,6 +162,13 @@ from legendas_estilo2027_lote2 import PECAS as _PECAS2027B
 for _dia, _tipo, _arq, _desc, _leg in _PECAS2027B:
     add('estilo2027b-' + _arq.rsplit('.', 1)[0], _dia, '08:00', _tipo, [f'pecas/estilo-2027-lote2/{_arq}'], _leg, redes=['instagram', 'facebook', 'threads'])
 itens.sort(key=lambda x: x['quando'])
+# Agenda tributária do mês (aprovado pelo Rui em 01/01/2027 para janeiro): reel nas três redes e story só no Instagram.
+from legendas_agenda_tributaria import MESES as _AGT
+for _m, _dia, _h_reel, _h_story, _pasta, _leg in _AGT:
+    _nome = {'01': 'janeiro'}[_m[5:]] + '-' + _m[:4]
+    add(f'agenda-tributaria-{_m}-reel', _dia, _h_reel, 'reel', [f'{_pasta}/reel-agenda-{_nome}.mp4'], _leg, redes=['instagram', 'facebook', 'threads'])
+    add(f'agenda-tributaria-{_m}-story', _dia, _h_story, 'story', [f'{_pasta}/story-agenda-{_nome}.jpg'], redes=['instagram'])
+itens.sort(key=lambda x: x['quando'])
 for x in itens:
     for a in x['arquivos']: assert os.path.exists(os.path.join(RAIZ, a)), a
     assert len(x['legenda']) <= 2200
