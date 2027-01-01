@@ -157,6 +157,11 @@ from legendas_foto_2027_01 import PECAS as _FOTO
 for _dia, _tipo, _arq, _leg in _FOTO:
     add('foto2701-' + _arq.rsplit('.', 1)[0], _dia, '08:00', _tipo, [f'pecas/foto-2027-01/{_arq}'], _leg, redes=['instagram', 'facebook', 'threads'])
 itens.sort(key=lambda x: x['quando'])
+# Estilo 2027, lote 2 (aprovado pelo Rui em 01/01/2027): uma por dia às 8h, de 16 a 27/01, nas três redes.
+from legendas_estilo2027_lote2 import PECAS as _PECAS2027B
+for _dia, _tipo, _arq, _desc, _leg in _PECAS2027B:
+    add('estilo2027b-' + _arq.rsplit('.', 1)[0], _dia, '08:00', _tipo, [f'pecas/estilo-2027-lote2/{_arq}'], _leg, redes=['instagram', 'facebook', 'threads'])
+itens.sort(key=lambda x: x['quando'])
 for x in itens:
     for a in x['arquivos']: assert os.path.exists(os.path.join(RAIZ, a)), a
     assert len(x['legenda']) <= 2200
