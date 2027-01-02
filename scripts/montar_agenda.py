@@ -169,6 +169,11 @@ for _m, _dia, _h_reel, _h_story, _pasta, _leg in _AGT:
     add(f'agenda-tributaria-{_m}-reel', _dia, _h_reel, 'reel', [f'{_pasta}/reel-agenda-{_nome}.mp4'], _leg, redes=['instagram', 'facebook', 'threads'])
     add(f'agenda-tributaria-{_m}-story', _dia, _h_story, 'story', [f'{_pasta}/story-agenda-{_nome}.jpg'], redes=['instagram'])
 itens.sort(key=lambda x: x['quando'])
+from legendas_agenda_tributaria import REPETIR as _AGT_R
+for _m, _dia, _h, _pasta, _leg in _AGT_R:
+    _nome = {'01': 'janeiro'}[_m[5:]] + '-' + _m[:4]
+    add(f'agenda-tributaria-{_m}-reel-{_dia[8:]}', _dia, _h, 'reel', [f'{_pasta}/reel-agenda-{_nome}.mp4'], _leg, redes=['instagram', 'facebook', 'threads'])
+itens.sort(key=lambda x: x['quando'])
 for x in itens:
     for a in x['arquivos']: assert os.path.exists(os.path.join(RAIZ, a)), a
     assert len(x['legenda']) <= 2200
